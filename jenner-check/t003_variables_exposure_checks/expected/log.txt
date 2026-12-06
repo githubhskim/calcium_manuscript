@@ -1,0 +1,75 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock final nhs2 person-period file with the columns the checks read */
+5          data nhs2;
+6          	do id=1 to 25;
+7          		do interval=1 to 4;
+8          			dt_CRC50=(id=3 and interval=2) or (id=9 and interval=4);
+9          			dt_Colon50=(id=3 and interval=2);
+10         			dt_Rectal50=(id=9 and interval=4);
+11         			calccumq=1+mod(id,4);
+12         			diet_calccumq=1+mod(id,3);
+13         			supp_calccumt=1+mod(id+1,3);
+14         			calc1cumq=1+mod(id+interval,3);
+15         			total_fatq=1+mod(id,3);
+16         			high_fat_comq=1+mod(id+2,3);
+17         			low_fatq=1+mod(id+1,3);
+18         			milk3cumq=1+mod(id*2,3);
+19         			yog3cumq=1+mod(id+3,3);
+20         			cheese3cumq=1+mod(id*5,3);
+21         			bmi25=(mod(id,2)=0);
+22         			calccum=600+mod(id*113+interval*17,800);
+23         			output;
+24         		end;
+25         	end;
+26         run;
+NOTE: DATA WORK.NHS2
+
+
+NOTE: The data set WORK.NHS2 has 100 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+27
+28         /*** Check main exposure and case number ***/
+29
+30         proc freq data=nhs2;
+31         	tables (dt_CRC50 dt_Colon50 dt_Rectal50) *interval;
+32         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+33
+34         proc freq data=nhs2;
+35         	table (calccumq diet_calccumq supp_calccumt calc1cumq total_fatq high_fat_comq low_fatq milk3cumq yog3cumq cheese3cumq)*dt_CRC50;
+36         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+37
+38         proc means data=nhs2;
+39         	where bmi25=0;
+40         	class interval;
+41         	var calccum;
+42         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+43
+44         proc means data=nhs2;
+45         	where bmi25=1;
+46         	class interval;
+47         	var calccum;
+48         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+49
+50         /*** Count the unique ID number in the final dataset ***/
+51         ods select nlevels;
+52         proc freq data=nhs2 nlevels;
+53         	tables id;
+54         	title "Distinct ID in final nhs2 datafile";
+55         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+56
+57         title;

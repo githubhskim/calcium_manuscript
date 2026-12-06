@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_getevent_person_periods",
+  "source_file": "variables.sas",
+  "source_blob_sha": "fab6370d8aab4c0fc0f0202a2f2d9699953cbfa9",
+  "source_commit": "17c61384d71eb4689b3c2b43c8182fba2a72b405",
+  "notes": "getevent macro and person-period loop (lines ~1295-1590) run on a mock 8-person cohort; mock data step added"
+}

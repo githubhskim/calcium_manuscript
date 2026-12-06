@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_variables_exposure_checks",
+  "source_file": "variables.sas",
+  "source_blob_sha": "fab6370d8aab4c0fc0f0202a2f2d9699953cbfa9",
+  "source_commit": "17c61384d71eb4689b3c2b43c8182fba2a72b405",
+  "notes": "final PROC FREQ/MEANS checks (lines ~2490-2521) on a mock nhs2 file"
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_tables_calcium_means",
+  "source_file": "tables.sas",
+  "source_blob_sha": "5a8ee00f189f26ef324c167068f932f97e2ecc50",
+  "source_commit": "17c61384d71eb4689b3c2b43c8182fba2a72b405",
+  "notes": "dataset splits and PROC MEANS blocks from tables.sas on a mock nhs2 file; %cox and result-table steps omitted (external macros)"
+}
