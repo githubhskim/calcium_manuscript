@@ -1,0 +1,169 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock NHS II person-period file: quartile/tertile exposure groups and cumulative intake */
+5          data nhs2;
+6          	do id=1 to 40;
+7          		ageyr=40+mod(id*7,20);
+8          		bmicum=19+mod(id*3,14);
+9          		calccum=500+mod(id*137,900);
+10         		calccumq=1+floor(mod(id-1,40)/10);
+11         		diet_calc3cum=400+mod(id*97,600);
+12         		diet_calc3cumq=1+mod(id,3);
+13         		supp_calc3cum=mod(id*53,400);
+14         		supp_calc3cumt=1+mod(id,3);
+15         		dcalc3cum=200+mod(id*61,500);
+16         		dcalc3cumq=1+mod(id,3);
+17         		nddcum=150+mod(id*41,300);
+18         		nddcumq=1+mod(id,3);
+19         		output;
+20         	end;
+21         run;
+NOTE: DATA WORK.NHS2
+
+
+NOTE: The data set WORK.NHS2 has 40 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+22
+23         data nhs2all;
+24         set nhs2;
+25         run;
+NOTE: DATA WORK.NHS2ALL
+
+
+NOTE: There were 40 observations read from the data set WORK.NHS2.
+NOTE: The data set WORK.NHS2ALL has 40 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26
+27         data nhs2lt50;
+28         	set nhs2;
+29         	where ageyr<50 ;
+30         run;
+NOTE: DATA WORK.NHS2LT50
+
+
+NOTE: There were 20 observations read from the data set WORK.NHS2.
+      WHERE ageyr<50;
+NOTE: The data set WORK.NHS2LT50 has 20 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+31
+32         data nhs2lt55;
+33         	set nhs2;
+34         	where ageyr<55 ;
+35         run;
+NOTE: DATA WORK.NHS2LT55
+
+
+NOTE: There were 30 observations read from the data set WORK.NHS2.
+      WHERE ageyr<55;
+NOTE: The data set WORK.NHS2LT55 has 30 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+36
+37
+38         data nhs2ge50;
+39         	set nhs2;
+40         	where ageyr>=50 ;
+41         run;
+NOTE: DATA WORK.NHS2GE50
+
+
+NOTE: There were 20 observations read from the data set WORK.NHS2.
+      WHERE ageyr>=50;
+NOTE: The data set WORK.NHS2GE50 has 20 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+42
+43         data nhs2normalbmi;
+44         	set nhs2;
+45         	where 0<bmicum<25 ;
+46         run;
+NOTE: DATA WORK.NHS2NORMALBMI
+
+
+NOTE: There were 17 observations read from the data set WORK.NHS2.
+      WHERE (bmicum>0 and bmicum<25);
+NOTE: The data set WORK.NHS2NORMALBMI has 17 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+47
+48         data nhs2overbmi;
+49         	set nhs2;
+50         	where bmicum>=25 ;
+51         run;
+NOTE: DATA WORK.NHS2OVERBMI
+
+
+NOTE: There were 23 observations read from the data set WORK.NHS2.
+      WHERE bmicum>=25;
+NOTE: The data set WORK.NHS2OVERBMI has 23 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+52
+53         /*Print*/
+54         	proc means data=nhs2all n nmiss min max mean std median p5 p25 p75 p95;
+55         		class calccumq;
+56         		var calccum;
+57         	run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+58
+59         	proc means data=nhs2all n nmiss min max mean std median p5 p25 p75 p95;
+60         		class diet_calc3cumq;
+61         		var diet_calc3cum;
+62         	run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+63
+64         	proc means data=nhs2all n nmiss min max mean std median p5 p25 p75 p95;
+65         		class supp_calc3cumt;
+66         		var supp_calc3cum;
+67         	run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+68
+69         	proc means data=nhs2all n nmiss min max mean std median p5 p25 p75 p95;
+70         		class dcalc3cumq;
+71         		var dcalc3cum;
+72         	run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+73
+74         	proc means data=nhs2all n nmiss min max mean std median p5 p25 p75 p95;
+75         		class nddcumq;
+76         		var nddcum;
+77         	run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+78
+79         	proc means data=nhs2lt50 n nmiss min max mean std median p5 p25 p75 p95;
+80         		class calccumq;
+81         		var calccum;
+82         	run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+83
+84         	proc means data=nhs2lt55 n nmiss min max mean std median p5 p25 p75 p95;
+85         		class calccumq;
+86         		var calccum;
+87         	run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+88
+89         	proc means data=nhs2ge50 n nmiss min max mean std median p5 p25 p75 p95;
+90         		class calccumq;
+91         		var calccum;
+92         	run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
